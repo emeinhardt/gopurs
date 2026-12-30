@@ -46,6 +46,24 @@ isEqEg2 :: Proxy False
 isEqEg2 = isEq (Proxy :: Proxy (Array Int)) (Proxy :: Proxy (Array Boolean))
 
 
+-- The instances overlap, but neither is more specific than the other.
+-- The instance chain should resolve the overlap and allow the compiler
+-- to infer c = True for IncomparableInstances Int String c.
+class IncomparableInstances a b c | a b -> c
+
+incomparableInstances :: forall a b c. IncomparableInstances a b c => Proxy a -> Proxy b -> Proxy c
+incomparableInstances _ _ = Proxy
+
+instance incomparableInt :: IncomparableInstances Int b True
+else instance incomparableString :: IncomparableInstances a String False
+
+incomparableEg0 :: Proxy True
+incomparableEg0 = isEq (Proxy :: Proxy True) (incomparableInstances (Proxy :: Proxy Int) (Proxy :: Proxy Boolean))
+
+incomparableEg1 :: Proxy True
+incomparableEg1 = isEq (Proxy :: Proxy True) (incomparableInstances (Proxy :: Proxy Int) (Proxy :: Proxy String))
+
+
 -- example chain in which we should only commit to `isStringElse` once we've
 -- learnt that the type param is apart from `String`.
 
