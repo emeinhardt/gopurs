@@ -10,3 +10,6 @@ export const identity = value => {
 
 export const snapshot = () => trace;
 export const reset = () => { trace = ""; };
+
+export const identityMono = value => () => value;
+export const identityGeneric = value => () => value;

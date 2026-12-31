@@ -12,3 +12,6 @@ func Identity(value any) func() any {
 
 func Snapshot() string { return trace }
 func Reset()           { trace = "" }
+
+func IdentityMono(value string) string { return value }
+func IdentityGeneric[A any](value A) A   { return value }

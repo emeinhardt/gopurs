@@ -27,6 +27,8 @@ const expected = [
   "23",
   "23",
   "FE".repeat(12) + "FFEEE",
+  "Go",
+  "Go",
   "",
 ].join("\n");
 

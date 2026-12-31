@@ -16,6 +16,10 @@ foreign import identity :: forall a. a -> Effect a
 foreign import snapshot :: Effect String
 foreign import reset :: Effect Unit
 
+-- Both Go implementations return the value directly; gopurs supplies the effect thunk.
+foreign import identityMono :: String -> Effect String
+foreign import identityGeneric :: forall a. a -> Effect a
+
 literalInt :: Unit -> Effect Int
 literalInt _ = do
   value <- identity 41
@@ -67,3 +71,5 @@ main = do
   logShow =<< saved
   logShow =<< saved
   log =<< snapshot
+  log =<< identityMono "Go"
+  log =<< identityGeneric "Go"
