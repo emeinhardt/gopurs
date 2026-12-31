@@ -21,6 +21,12 @@ constCheck = 0
 constPass :: Int
 constPass = constCheck @(Const Int)
 
+flipConst :: forall a @b. a -> b -> b
+flipConst _ x = x
+
+flipConstPass :: Boolean
+flipConstPass = flipConst @Boolean 42 true
+
 -- Type variables in class heads and data declarations are always visible.
 
 class ConstClass a where
